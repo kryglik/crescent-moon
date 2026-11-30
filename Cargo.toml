@@ -49,6 +49,11 @@ windows-sys = { version = "0.61", features = [
     "Win32_UI_WindowsAndMessaging",
 ] }
 
+# Line numbers in panics and backtraces are all the debug info the tests need; full debug info
+# made the build folder several times bigger.
+[profile.dev]
+debug = "line-tables-only"
+
 [profile.release]
 lto = true
 codegen-units = 1
